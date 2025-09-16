@@ -1,0 +1,38 @@
+{/* Reviews Section */}
+<section className="bg-gray-50 py-20 px-6">
+  <div className="max-w-6xl mx-auto text-center">
+    <h2 className="text-3xl font-bold mb-10">What Our Customers Say</h2>
+    <div className="grid md:grid-cols-3 gap-8">
+      {[
+        {
+          name: "James H.",
+          text: "Excellent service! The team removed a dangerous tree quickly and safely. Highly recommend A To Z Tree Service.",
+          rating: 5,
+        },
+        {
+          name: "Sophie L.",
+          text: "Professional and friendly staff. They trimmed our hedges and left the garden spotless.",
+          rating: 5,
+        },
+        {
+          name: "Mark R.",
+          text: "Fast response for an emergency callout after a storm. Couldn’t ask for better service.",
+          rating: 5,
+        },
+      ].map((review, i) => (
+        <div
+          key={i}
+          className="bg-white shadow-md rounded-2xl p-6 text-left hover:shadow-lg transition"
+        >
+          <div className="flex mb-2 text-yellow-500">
+            {Array.from({ length: review.rating }).map((_, j) => (
+              <span key={j}>★</span>
+            ))}
+          </div>
+          <p className="text-gray-700 italic mb-4\">“{review.text}”</p>
+          <p className="font-semibold text-gray-900">- {review.name}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
